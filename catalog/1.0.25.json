@@ -1,0 +1,31 @@
+{
+  "name": "Magyck Classic",
+  "apps": [
+    {
+      "name": "Magyck",
+      "bundleIdentifier": "com.magyck.iosnative",
+      "developerName": "Magyck",
+      "localizedDescription": "Reproductor multimedia para iPhone con películas, series, documentales y canales. Requiere acceso autorizado.",
+      "tintColor": "#A8ED27",
+      "versions": [
+        {
+          "version": "1.0.25",
+          "buildVersion": "25",
+          "date": "2026-12-12",
+          "size": 59704367,
+          "minOSVersion": "16.0",
+          "downloadURL": "https://github.com/Josecobopedregosa/Magyck-Altstore/releases/download/v1.0.25/Magyck-iOS-1.0.25-unsigned.ipa"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Magyck necesita acceso a la red local para encontrar tu Chromecast y enviar vídeos al televisor."
+        }
+      },
+      "iconURL": "https://raw.githubusercontent.com/Josecobopedregosa/Magyck-Altstore/main/icon.png"
+    }
+  ],
+  "news": [],
+  "iconURL": "https://raw.githubusercontent.com/Josecobopedregosa/Magyck-Altstore/main/icon.png"
+}

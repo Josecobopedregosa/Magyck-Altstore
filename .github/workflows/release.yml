@@ -1,21 +1,30 @@
-name: Publicar Magyck Classic
+name: Validar y activar la fuente Classic
 on:
-  push:
-    paths: ['dist/SHA256SUMS']
+  release:
+    types: [published]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  publish:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v1.0.25'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verificar y publicar IPA
-        env:
-          GH_TOKEN: ${{ github.token }}
+        with:
+          ref: main
+      - name: Comprobar la descarga pública y activar Classic
         run: |
           set -euo pipefail
-          cat dist/part-* > Magyck-iOS-1.0.25-unsigned.ipa
-          sha256sum -c dist/SHA256SUMS
-          unzip -tq Magyck-iOS-1.0.25-unsigned.ipa
-          gh release create v1.0.25 Magyck-iOS-1.0.25-unsigned.ipa dist/SHA256SUMS --target "$GITHUB_SHA" --title 'Magyck iOS 1.0.25' --notes 'Para AltStore Classic. Requiere iOS 16 o posterior.'
+          file=Magyck-iOS-1.0.25-unsigned.ipa
+          url=$(jq -er '.apps[0].versions[0].downloadURL' catalog/1.0.25.json)
+          curl -fsSL --proto '=https' --retry 3 "$url" -o "$file"
+          echo "42c3394ed6487eee6144e5b64e5c9930edba077b351d1e6e59680b5c82be9334  $file" | sha256sum -c -
+          unzip -tq "$file"
+          cp catalog/1.0.25.json classic.json
+          git add classic.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Activar Magyck 1.0.25 verificada'
+          git push origin HEAD:main
