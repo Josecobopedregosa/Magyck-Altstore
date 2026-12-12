@@ -1,0 +1,21 @@
+name: Publicar Magyck Classic
+on:
+  push:
+    paths: ['dist/SHA256SUMS']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar y publicar IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat dist/part-* > Magyck-iOS-1.0.25-unsigned.ipa
+          sha256sum -c dist/SHA256SUMS
+          unzip -tq Magyck-iOS-1.0.25-unsigned.ipa
+          gh release create v1.0.25 Magyck-iOS-1.0.25-unsigned.ipa dist/SHA256SUMS --target "$GITHUB_SHA" --title 'Magyck iOS 1.0.25' --notes 'Para AltStore Classic. Requiere iOS 16 o posterior.'
